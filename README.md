@@ -12,6 +12,7 @@ Goal: learn to use Claude and build agents that operate across different LLMs.
 ## Index
 ### Concepts
 - [Token usage and limits](concepts/token-usage-and-limits.md): token types, where usage data lives, calibrating a budget
+- [API vs subscription](concepts/api-vs-subscription.md): separate accounts and billing, `ant auth login` vs API key, the low-credit error
 - [Agent loop](concepts/agent-loop.md): the tool-use cycle, rules, manual loop vs tool runner
 - [Prompt caching](concepts/prompt-caching.md): keeping the prefix stable, what breaks the cache, verifying hits
 

@@ -53,4 +53,4 @@ Runnable version: [agent_loop.py](../snippets/agent_loop.py)
 - Parallel tool execution (running independent calls concurrently) is not in the example.
 
 Related: [prompt caching](prompt-caching.md), [token usage and limits](token-usage-and-limits.md)
-Checked: 2026-12-12 (example logic tested with a fake client; not yet run against the live API)
+Checked: 2026-12-12 (example logic tested with a fake client. A live run reached the API but was rejected with "credit balance is too low", so it is still untested end to end; see [API vs subscription](api-vs-subscription.md))
