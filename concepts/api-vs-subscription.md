@@ -12,6 +12,25 @@ The Claude API and a claude.ai subscription are separate accounts with separate 
 
 API usage is never charged to a claude.ai plan.
 
+## Why use the API
+Subscription = Claude as a product. API = building your own software on Claude. For agents and multi-LLM systems you need the API.
+
+**API strengths**
+- Your own code calls the model; the subscription only covers claude.ai and Claude Code.
+- Full control: model per call, thinking effort, your own tools, system prompt, cache breakpoints, exact token counts per request.
+- Can be one model among several in a multi-LLM system (a chat subscription can't).
+- Automation: scripts, scheduled jobs and servers run without you at the keyboard.
+- Batch processing at half price, higher rate limits, parallel requests.
+- Features beyond the chat apps: structured outputs, programmatic tool use, server-side tools (web search, code execution), Managed Agents.
+- Exact accounting in tokens and dollars, with spend caps you set.
+
+**Subscription strengths**
+- Often much cheaper for heavy interactive use (flat price vs per-token).
+- Zero setup, polished chat and Claude Code.
+- No surprise bills: you hit a limit rather than running up a charge.
+
+**Practical split:** keep the subscription for daily use and Claude Code; use the API for agent experiments. Small experiments cost cents; the iteration cap in `snippets/agent_loop.py` keeps a runaway loop bounded.
+
 ## Credentials for the API
 - **`ant auth login` (preferred on your own machine):** browser sign-in to a Console account. No key to leak. The SDK finds it automatically. It expires after some weeks, so sign in again when it does. Adds no credits.
 - **`ANTHROPIC_API_KEY`:** a secret key created in the Console. Works anywhere, but anyone holding it can spend your money. Never commit or paste it.
