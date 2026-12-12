@@ -66,6 +66,11 @@ Ways to run scripts from the Claude Code CLI, and to connect and call MCP server
 - Prompts appear as `/servername:promptname` or `/mcp__server__prompt args`.
 - `claude mcp serve` runs Claude Code itself as a stdio MCP server for other clients.
 
+## Tested: a skill run headlessly (2026-12-12)
+- Skill: `.claude/skills/usage-report/SKILL.md` injects the output of `snippets/claude_usage.py` with ``!`python3 -I snippets/claude_usage.py $ARGUMENTS` `` and asks for a three-bullet summary.
+- Run: `claude -p "/usage-report" --output-format json` worked on the subscription login (no API key; I unset `ANTHROPIC_API_KEY` for the run). One turn, about 5 seconds, `total_cost_usd` reported 0.05 (a client-side estimate).
+- This confirms explicit `/skill-name` calls and inline script injection work under `-p`. Auto-selection of a skill from a plain prompt in `-p` mode is still unverified.
+
 ## Outside the CLI
 - Your own code can use MCP through the Claude API's MCP connector or SDK helpers; that is the API path and needs credit (see [API vs subscription](api-vs-subscription.md)).
 - The `ant` CLI is for the Claude API, not for running scripts through Claude Code.
