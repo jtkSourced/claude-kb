@@ -12,12 +12,14 @@ Goal: learn to use Claude and build agents that operate across different LLMs.
 ## Index
 ### Concepts
 - [Token usage and limits](concepts/token-usage-and-limits.md): token types, where usage data lives, calibrating a budget
+- [Agent loop](concepts/agent-loop.md): the tool-use cycle, rules, manual loop vs tool runner
 - [Prompt caching](concepts/prompt-caching.md): keeping the prefix stable, what breaks the cache, verifying hits
 
 ### Patterns
 _(none yet)_
 
 ### Snippets
+- [agent_loop.py](snippets/agent_loop.py): minimal hand-written agent loop with a calculator and clock tool
 - [claude_usage.py](snippets/claude_usage.py): local token totals by window and model, optional budget %
 
 ### Projects
