@@ -48,9 +48,16 @@ Building with only a subscription is possible, but only through Claude Code. You
 
 **Unconfirmed (checked 2026-12-12)**
 - Whether `claude -p` usage counts against subscription limits: the pages read don't say. Check `/usage` after a run.
-- Whether a personal claude.ai login works with the Agent SDK: the pages read don't say. Next place to check: the SDK quickstart at https://code.claude.com/docs/en/agent-sdk/quickstart.
+- Whether a personal claude.ai login works with the Agent SDK: still not stated. The SDK quickstart documents only API-key auth (`ANTHROPIC_API_KEY` from the Console) plus Bedrock, Claude Platform on AWS, Google Cloud and Foundry credentials, and its prerequisite is just "an Anthropic account". Treat it as needing an API key. The docs also say Anthropic doesn't allow third-party developers to offer claude.ai login or rate limits in products built on the SDK, and never address personal scripts, so don't rely on subscription login there.
 
-Sources: https://code.claude.com/docs/en/authentication, https://code.claude.com/docs/en/headless, https://code.claude.com/docs/en/agent-sdk/overview
+## Claude Agent SDK
+- Separate from the `anthropic` SDK: it is Claude Code packaged as a library (built-in file, shell and search tools, the full loop, hooks, subagents, sessions). You call `query(prompt, options)` and it drives the loop.
+- Install: `pip install claude-agent-sdk` (a venv or `uv add claude-agent-sdk`).
+- Auth: set `ANTHROPIC_API_KEY` in the process environment; it does not load `.env` files. Cloud routes are selected with `CLAUDE_CODE_USE_BEDROCK=1`, `CLAUDE_CODE_USE_VERTEX=1`, `CLAUDE_CODE_USE_FOUNDRY=1`, or `CLAUDE_CODE_USE_ANTHROPIC_AWS=1` plus that cloud's credentials.
+- Minimal shape: `async for message in query(prompt=..., options=ClaudeAgentOptions(allowed_tools=[...], permission_mode=...))`, handling `AssistantMessage` and `ResultMessage`.
+- Use it when you want a ready-made coding or filesystem agent; use the plain `anthropic` SDK (as in `agent_loop.py`) when you want to own the loop, which is the better fit for provider-neutral work.
+
+Sources: https://code.claude.com/docs/en/authentication, https://code.claude.com/docs/en/headless, https://code.claude.com/docs/en/agent-sdk/overview, https://code.claude.com/docs/en/agent-sdk/quickstart
 
 ## Credentials for the API
 - **`ant auth login` (preferred on your own machine):** browser sign-in to a Console account. No key to leak. The SDK finds it automatically. It expires after some weeks, so sign in again when it does. Adds no credits.
