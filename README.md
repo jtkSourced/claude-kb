@@ -1,0 +1,27 @@
+# Knowledge Base: Claude & Multi-LLM Agentic Systems
+
+Goal: learn to use Claude and build agents that operate across different LLMs.
+
+## Learning path
+1. Single API call (messages, system prompts, streaming, stop reasons)
+2. Tool use and the hand-written agent loop
+3. Provider-neutral interface with one adapter per LLM
+4. Orchestration: routing, fallbacks, sub-agents
+5. Evals: knowing whether a change helped
+
+## Index
+### Concepts
+- [Token usage and limits](concepts/token-usage-and-limits.md): token types, where usage data lives, calibrating a budget
+- [Prompt caching](concepts/prompt-caching.md): keeping the prefix stable, what breaks the cache, verifying hits
+
+### Patterns
+_(none yet)_
+
+### Snippets
+- [claude_usage.py](snippets/claude_usage.py): local token totals by window and model, optional budget %
+
+### Projects
+_(none yet)_
+
+### Journal
+_(none yet)_
