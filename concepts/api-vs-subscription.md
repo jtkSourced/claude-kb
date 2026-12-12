@@ -31,6 +31,27 @@ Subscription = Claude as a product. API = building your own software on Claude. 
 
 **Practical split:** keep the subscription for daily use and Claude Code; use the API for agent experiments. Small experiments cost cents; the iteration cap in `snippets/agent_loop.py` keeps a runaway loop bounded.
 
+## Subscription-only options
+Building with only a subscription is possible, but only through Claude Code. Your own code can't call the model with a subscription login.
+
+**Covered**
+- Interactive Claude Code: write and run agent code, orchestrate sub-agents, use hooks, skills, MCP servers and scheduled tasks.
+- Headless Claude Code (`claude -p`) in scripts, authenticated by the stored `/login` credential. For unattended runs, `claude setup-token` makes a long-lived token for `CLAUDE_CODE_OAUTH_TOKEN` (needs a Pro, Max, Ultra, Team or Enterprise plan).
+  - `--bare` mode ignores the subscription and needs `ANTHROPIC_API_KEY`.
+  - An `ANTHROPIC_API_KEY` in the environment overrides the subscription (in `-p` mode it is always used when present).
+  - The login expires eventually; `claude -p` warns on stderr within 10 days of expiry.
+
+**Not covered**
+- Your own programs using the `anthropic` SDK (such as `snippets/agent_loop.py`): these need the API.
+- Being one model inside a multi-LLM system.
+- Third-party products: the Agent SDK docs say Anthropic does not allow third-party developers to offer claude.ai login or rate limits in their products (unless previously approved) and direct them to API-key auth.
+
+**Unconfirmed (checked 2026-12-12)**
+- Whether `claude -p` usage counts against subscription limits: the pages read don't say. Check `/usage` after a run.
+- Whether a personal claude.ai login works with the Agent SDK: the pages read don't say. Next place to check: the SDK quickstart at https://code.claude.com/docs/en/agent-sdk/quickstart.
+
+Sources: https://code.claude.com/docs/en/authentication, https://code.claude.com/docs/en/headless, https://code.claude.com/docs/en/agent-sdk/overview
+
 ## Credentials for the API
 - **`ant auth login` (preferred on your own machine):** browser sign-in to a Console account. No key to leak. The SDK finds it automatically. It expires after some weeks, so sign in again when it does. Adds no credits.
 - **`ANTHROPIC_API_KEY`:** a secret key created in the Console. Works anywhere, but anyone holding it can spend your money. Never commit or paste it.
