@@ -14,6 +14,7 @@ Goal: learn to use Claude and build agents that operate across different LLMs.
 - [Token usage and limits](concepts/token-usage-and-limits.md): token types, where usage data lives, calibrating a budget
 - [API vs subscription](concepts/api-vs-subscription.md): separate accounts and billing, `ant auth login` vs API key, the low-credit error
 - [Invoking scripts and MCP](concepts/invoking-scripts-and-mcp.md): shell mode, skills, hooks, headless, `claude mcp add`, scopes, permissions
+- [Memory](concepts/memory.md): conversation, CLAUDE.md, auto memory, the API memory tool, compaction
 - [Agent loop](concepts/agent-loop.md): the tool-use cycle, rules, manual loop vs tool runner
 - [Prompt caching](concepts/prompt-caching.md): keeping the prefix stable, what breaks the cache, verifying hits
 
